@@ -53,8 +53,5 @@
             "glob": "^14.0.6",
             "minimatch": "^11.0.9"
         }
-    },
-    "optionalDependencies": {
-        "elm": "^0.19.1-6"
     }
 }
