@@ -5,6 +5,7 @@ var spawn = require("child_process").spawn;
 
 var extension = process.platform === "win32" ? ".exe" : "";
 var bundled = path.join(__dirname, "..", "unpacked_bin", "elm-instrument" + extension);
+// Explicit configuration wins; PATH covers platforms without a bundled release.
 var executable = process.env.ELM_INSTRUMENT || (fs.existsSync(bundled) ? bundled : "elm-instrument");
 var child = spawn(executable, process.argv.slice(2), { stdio: "inherit" });
 

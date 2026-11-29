@@ -26,6 +26,7 @@ async function install(platform, arch) {
     var buildId = platform + "-" + arch;
     var url = urls[buildId];
     if (!url) {
+        // An external native binary keeps unsupported release platforms usable.
         console.log(
             "No prebuilt elm-instrument is available for " +
                 buildId +
