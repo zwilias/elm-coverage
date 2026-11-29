@@ -5,29 +5,29 @@
     "homepage": "https://github.com/zwilias/elm-coverage#readme",
     "repository": "zwilias/elm-coverage",
     "main": "install.js",
+    "engines": {
+        "node": ">=20.19.0"
+    },
     "devDependencies": {
-        "chai": "^4.2.0",
-        "chai-json-schema-ajv": "^2.0.1",
+        "chai": "^4.5.0",
+        "chai-json-schema-ajv": "^5.2.4",
         "chai-match-pattern": "^1.1.0",
-        "mocha": "^9.1.3",
-        "shelljs": "^0.8.5"
+        "mocha": "^12.0.3",
+        "shelljs": "^0.10.0"
     },
     "dependencies": {
-        "binwrap": "^0.2.2",
         "bluebird": "^3.7.2",
-        "cross-spawn": "^5.1.0",
-        "elm": "^0.19.1-5",
-        "elm-test": "^0.19.1-revision7",
-        "find": "^0.2.9",
-        "fs-extra": "^4.0.3",
-        "lodash": "^4.17.15",
-        "moment": "^2.24.0",
+        "cross-spawn": "^7.1.2",
+        "elm-test": "0.19.1-revision9",
+        "find": "^0.3.0",
+        "fs-extra": "^11.4.1",
+        "lodash": "^4.18.1",
+        "moment": "^2.31.0",
         "opn": "^5.5.0",
-        "request": "^2.88.0",
         "table": "^6.8.0",
-        "tmp": "0.0.33",
+        "tar": "^7.5.24",
+        "tmp": "^0.2.7",
         "touch": "^3.1.0",
-        "upgrade": "^1.1.0",
         "yargs": "^15.0.2"
     },
     "bin": {
@@ -43,8 +43,18 @@
     "scripts": {
         "make": "elm make --optimize src/Analyzer.elm --output lib/analyzer.js",
         "prepublishOnly": "npm run make && npm run test",
-        "test": "binwrap-test && npm run test:unit",
+        "test": "npm run test:binaries && npm run test:unit",
+        "test:binaries": "node scripts/check-binaries.js",
         "test:unit": "mocha tests",
-        "install": "binwrap-install"
+        "install": "node install.js"
+    },
+    "overrides": {
+        "mocha": {
+            "glob": "^14.0.6",
+            "minimatch": "^11.0.9"
+        }
+    },
+    "optionalDependencies": {
+        "elm": "^0.19.1-6"
     }
 }

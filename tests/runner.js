@@ -58,7 +58,7 @@ describe("E2E tests", function() {
         Promise.all([
             fs.readJSON(require.resolve("../docs/elm-coverage.json")),
             generateJSON()
-        ]).spread((json, schema) => {
+        ]).spread((schema, json) => {
             expect(json).to.be.jsonSchema(schema);
         }));
 

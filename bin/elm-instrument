@@ -1,4 +1,20 @@
 #!/usr/bin/env node
+var fs = require("fs");
 var path = require("path");
 var spawn = require("child_process").spawn;
-spawn(path.join(__dirname, "..", "unpacked_bin", "elm-instrument"), process.argv.slice(2), {stdio: 'inherit'}).on('exit', process.exit);
+
+var extension = process.platform === "win32" ? ".exe" : "";
+var bundled = path.join(__dirname, "..", "unpacked_bin", "elm-instrument" + extension);
+var executable = process.env.ELM_INSTRUMENT || (fs.existsSync(bundled) ? bundled : "elm-instrument");
+var child = spawn(executable, process.argv.slice(2), { stdio: "inherit" });
+
+child.on("error", function(error) {
+    console.error(
+        "Unable to run elm-instrument. Install it separately and put it on PATH, or set ELM_INSTRUMENT to its path.\n" +
+            error.message
+    );
+    process.exitCode = 1;
+});
+child.on("exit", function(code, signal) {
+    process.exitCode = signal ? 1 : code;
+});

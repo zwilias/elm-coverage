@@ -26,6 +26,13 @@ the Elm ecosystem:
 
     npm i -g elm-coverage
 
+Node.js 20.19 or newer and Elm 0.19.1 are required. The Elm npm package is an
+optional dependency; on Linux/arm64, install Elm 0.19.1 through your system
+package manager instead. Prebuilt `elm-instrument` binaries are installed on
+the platforms supported by its upstream release. On other platforms, including
+Linux/arm64, install `elm-instrument` separately and put it on `PATH`, or set
+`ELM_INSTRUMENT` to its absolute path.
+
 Usage
 -----
 
