@@ -26,6 +26,14 @@ the Elm ecosystem:
 
     npm i -g elm-coverage
 
+Node.js 20.19 or newer and Elm 0.19.1 on `PATH` are required. Elm is not
+installed through npm: its native installer does not cover every platform,
+including Linux/arm64. Install Elm through your system package manager instead.
+Prebuilt `elm-instrument` binaries are installed on
+the platforms supported by its upstream release. On other platforms, including
+Linux/arm64, install `elm-instrument` separately and put it on `PATH`, or set
+`ELM_INSTRUMENT` to its absolute path.
+
 Usage
 -----
 
@@ -34,16 +42,20 @@ the root of your project:
 
     elm-coverage
 
+With an externally installed instrument binary, provide its absolute path:
+
+    ELM_INSTRUMENT=/absolute/path/to/elm-instrument elm-coverage
+
 By default, `elm-coverage` assumes that your sources exist in a separate `src/`
-directory, that you have `elm-test` installed globally, and that `elm-test`
-needs no further, special flags.
+directory and uses its own bundled `elm-test` runner without further, special
+flags.
 
 You can specify an alternative path to crawl for sources to instrument:
 
     elm-coverage elm_src/
 
-If you don't want to use a globally installed `elm-test`, you can specify the
-path to an `elm-test` executable:
+If you don't want to use the bundled `elm-test`, you can specify the path to an
+`elm-test` executable:
 
     elm-coverage --elm-test ./node_modules/.bin/elm-test
 
