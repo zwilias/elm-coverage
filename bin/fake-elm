@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 var yargs = require("yargs");
-var spawn = require("child_process").spawn;
+var spawn = require("cross-spawn");
 var fs = require("fs-extra");
 var which = require("which");
 
